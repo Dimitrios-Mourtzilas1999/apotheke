@@ -24,7 +24,7 @@ class LegacyPasswordBackend(ModelBackend):
     def authenticate(self, request, username=None, password=None, **kwargs):
         User = get_user_model()
         try:
-            user = User.objects.select_related("role").get(username=username)
+            user = User.objects.get(username=username)
         except User.DoesNotExist:
             User().set_password(password)  # timing equalisation
             return None
@@ -38,4 +38,4 @@ class LegacyPasswordBackend(ModelBackend):
 
     def get_user(self, user_id):
         User = get_user_model()
-        return User.objects.select_related("role").filter(pk=user_id).first()
+        return User.objects.filter(pk=user_id).first()

@@ -9,8 +9,10 @@ from django.urls import reverse
 from PIL import Image
 from django.core.files.uploadedfile import SimpleUploadedFile
 
-from accounts.models import Role, User
+from django.contrib.auth import get_user_model
 from .models import Category, Product, Supplier
+
+User = get_user_model()
 
 TMP_MEDIA = tempfile.mkdtemp()
 MD5_OF_1 = "c4ca4238a0b923820dcc509a6f75849b"  # same shape as the hash in the Flask dump
@@ -31,11 +33,9 @@ class AppTests(TestCase):
         shutil.rmtree(TMP_MEDIA, ignore_errors=True)
 
     def setUp(self):
-        self.admin_role = Role.objects.create(role="admin")
-        self.user_role = Role.objects.create(role="user")
         # legacy users exactly as stored by the Flask app (unsalted hex digests)
         User.objects.create(username="legacy_md5", password=MD5_OF_1)
-        User.objects.create(username="legacy_sha", password=SHA256_OF_PW, role=self.user_role)
+        User.objects.create(username="legacy_sha", password=SHA256_OF_PW)
         self.c = Client()
         assert self.c.login(username="legacy_md5", password="1")
 

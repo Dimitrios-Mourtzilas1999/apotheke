@@ -25,7 +25,7 @@ def reset_password(request):
     form = PasswordResetForm(request.POST or None, initial={"username": request.user.username})
     if request.method == "POST" and form.is_valid():
         username = form.cleaned_data["username"]
-        if username != request.user.username and not request.user.is_admin:
+        if username != request.user.username and not request.user.is_superuser:
             messages.error(request, "Μπορείτε να αλλάξετε μόνο τον δικό σας κωδικό")
         else:
             user = get_user_model().objects.get(username=username)

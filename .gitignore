@@ -8,3 +8,6 @@ venv/
 *.log
 .DS_Store
 media/
+
+# OAuth client secrets
+credentials.json

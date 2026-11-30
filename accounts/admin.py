@@ -1,10 +1,2 @@
-from django.contrib import admin
-from .models import Role, User
-
-admin.site.register(Role)
-
-
-@admin.register(User)
-class UserAdmin(admin.ModelAdmin):
-    list_display = ("username", "role")
-    exclude = ("password", "last_login")
+# auth.User is registered automatically by django.contrib.auth's UserAdmin.
+# The legacy accounts.User/Role models were replaced by the default auth.User.
