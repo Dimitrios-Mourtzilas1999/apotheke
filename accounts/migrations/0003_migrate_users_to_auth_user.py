@@ -80,9 +80,11 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(ensure_auth_user_tables, migrations.RunPython.noop),
-        migrations.RunPython(copy_users_to_auth_user, migrations.RunPython.noop),
-        migrations.RunPython(repoint_legacy_user_fks, migrations.RunPython.noop),
+        # atomic=False required: these run DDL, and MySQL forbids DDL inside
+        # the transaction RunPython would otherwise be wrapped in.
+        migrations.RunPython(ensure_auth_user_tables, migrations.RunPython.noop, atomic=False),
+        migrations.RunPython(copy_users_to_auth_user, migrations.RunPython.noop, atomic=False),
+        migrations.RunPython(repoint_legacy_user_fks, migrations.RunPython.noop, atomic=False),
         migrations.AlterField(
             model_name="passwordresetotp",
             name="user",
