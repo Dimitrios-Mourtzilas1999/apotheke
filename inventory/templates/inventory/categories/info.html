@@ -54,14 +54,14 @@
       <tbody>
         {% for product in products %}
         <tr>
-          <td><input type="checkbox" name="barcodes" value="{{ product.barcode }}" class="checkbox"></td>
-          <td>{{ forloop.counter }}</td>
-          <td><a href="{% url 'product_edit' product.barcode %}">{{ product.barcode }}</a></td>
-          <td>{{ product.desc|default:'-' }}</td>
-          <td>{% if product.supplier_id %}<a href="{% url 'supplier_products' product.supplier_id %}">{{ product.supplier.name }}</a>{% else %}<span class="text-dim">Χωρίς προμηθευτή</span>{% endif %}</td>
-          <td class="nowrap">{% include 'inventory/partials/stock_cell.html' %}</td>
-          <td class="nowrap">{{ product.price|default:0|floatformat:"2u" }} €</td>
-          <td class="nowrap">{{ product.stock_value|floatformat:"0u" }} €</td>
+          <td data-label=""><input type="checkbox" name="barcodes" value="{{ product.barcode }}" class="checkbox"></td>
+          <td data-label="#">{{ forloop.counter }}</td>
+          <td data-label="Κωδικός"><a href="{% url 'product_edit' product.barcode %}">{{ product.barcode }}</a></td>
+          <td data-label="Περιγραφή">{{ product.desc|default:'-' }}</td>
+          <td data-label="Προμηθευτής">{% if product.supplier_id %}<a href="{% url 'supplier_products' product.supplier_id %}">{{ product.supplier.name }}</a>{% else %}<span class="text-dim">Χωρίς προμηθευτή</span>{% endif %}</td>
+          <td class="nowrap" data-label="Απόθεμα">{% include 'inventory/partials/stock_cell.html' %}</td>
+          <td class="nowrap" data-label="Τιμή">{{ product.price|default:0|floatformat:"2u" }} €</td>
+          <td class="nowrap" data-label="Αξία">{{ product.stock_value|floatformat:"0u" }} €</td>
         </tr>
         {% empty %}
         <tr class="empty-row"><td colspan="8">Κανένα προϊόν δεν ταιριάζει με το φίλτρο.</td></tr>

@@ -204,6 +204,10 @@ body {
     width: 100%;
     text-align: center;
   }
+
+  .table-actions .btn-delete {
+    justify-content: center;
+  }
 }
 
 .category-actions .btn-delete,

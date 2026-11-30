@@ -179,12 +179,39 @@ body {
 
     .login-logo {
         flex: 0 0 auto;
-        min-height: 35vh;
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .login-logo .logo {
+        width: auto;
+        height: 140px;
     }
 
     .login-form {
         flex: 1;
-        padding: 2rem 1.5rem;
+        align-items: flex-start;
+        padding: 1.5rem 1rem;
+    }
+
+    .login-form .card {
+        max-width: 100%;
+        padding: 1.8rem 1.4rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.4rem;
+    }
+
+    .form-control {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 1rem;
+        padding: 0.85rem 1rem;
+    }
+
+    .btn-login {
+        padding: 0.9rem;
     }
 }
 

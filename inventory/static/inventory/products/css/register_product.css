@@ -111,4 +111,9 @@
         padding: 1.5rem;
         margin: 1.5rem;
     }
+
+    .product-register-form .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }

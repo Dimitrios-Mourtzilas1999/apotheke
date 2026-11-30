@@ -135,3 +135,14 @@
   background-color: rgba(239, 68, 68, 0.2);
   color: #ef4444;
 }
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .chart-container {
+    height: 240px;
+  }
+
+  .reorder-table {
+    max-height: 240px;
+  }
+}

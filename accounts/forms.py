@@ -14,21 +14,26 @@ class LoginForm(AuthenticationForm):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = "Όνομα χρήστη"
         self.fields["username"].widget.attrs.update(
-            {"class": "form-control login-username", "placeholder": "Enter your username", "autofocus": True}
+            {"class": "form-control login-username", "placeholder": "Enter your username",
+             "autofocus": True, "autocomplete": "username"}
         )
         self.fields["password"].label = "Κωδικός"
         self.fields["password"].widget.attrs.update(
-            {"class": "form-control login-pwd", "placeholder": "Enter your password"}
+            {"class": "form-control login-pwd", "placeholder": "Enter your password",
+             "autocomplete": "current-password"}
         )
 
 
 class PasswordResetForm(forms.Form):
     username = forms.CharField(label="Όνομα χρήστη", max_length=10,
-                               widget=forms.TextInput(attrs={"class": "form-control forgot-username"}))
+                               widget=forms.TextInput(attrs={"class": "form-control forgot-username",
+                                                           "autocomplete": "username"}))
     password = forms.CharField(label="Νέος κωδικός",
-                               widget=forms.PasswordInput(attrs={"class": "form-control forgot-pwd"}))
+                               widget=forms.PasswordInput(attrs={"class": "form-control forgot-pwd",
+                                                                 "autocomplete": "new-password"}))
     password_confirm = forms.CharField(label="Επιβεβαίωση νέου κωδικού",
-                                       widget=forms.PasswordInput(attrs={"class": "form-control forgot-pwd"}))
+                                       widget=forms.PasswordInput(attrs={"class": "form-control forgot-pwd",
+                                                                        "autocomplete": "new-password"}))
 
     def clean(self):
         cleaned = super().clean()
@@ -47,7 +52,8 @@ class ForgotPasswordForm(forms.Form):
     username = forms.CharField(
         label="Όνομα χρήστη",
         max_length=10,
-        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "Enter your username"})
+        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "Enter your username",
+                                     "autocomplete": "username"})
     )
 
     def clean_username(self):
@@ -65,18 +71,21 @@ class OTPVerificationForm(forms.Form):
     otp = forms.CharField(
         label="Κωδικός OTP",
         max_length=6,
-        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "Εισάγετε τον 6-ψήφιο κωδικό"})
+        widget=forms.TextInput(attrs={"class": "form-control", "placeholder": "Εισάγετε τον 6-ψήφιο κωδικό",
+                                     "inputmode": "numeric", "autocomplete": "one-time-code"})
     )
 
 
 class SetNewPasswordForm(forms.Form):
     new_password = forms.CharField(
         label="Νέος κωδικός",
-        widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "Enter new password"})
+        widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "Enter new password",
+                                         "autocomplete": "new-password"})
     )
     confirm_password = forms.CharField(
         label="Επιβεβαίωση κωδικού",
-        widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "Confirm new password"})
+        widget=forms.PasswordInput(attrs={"class": "form-control", "placeholder": "Confirm new password",
+                                         "autocomplete": "new-password"})
     )
 
     def clean(self):

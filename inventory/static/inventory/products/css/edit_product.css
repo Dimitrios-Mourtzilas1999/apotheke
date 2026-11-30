@@ -314,4 +314,17 @@
     .form-card {
         padding: 2rem 1.5rem;
     }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .qr-code {
+        max-width: 220px;
+    }
 }

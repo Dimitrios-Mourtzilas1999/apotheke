@@ -44,17 +44,17 @@
         <tbody>
           {% for product in products %}
           <tr>
-            <td>{{ forloop.counter }}</td>
-            <td>
+            <td data-label="#">{{ forloop.counter }}</td>
+            <td data-label="Κωδικός">
               <a href="{% url 'product_edit' product.barcode %}" class="text-decoration-none text-primary fw-semibold">
                 {{ product.barcode }}
               </a>
             </td>
-            <td>{{ product.desc|default:'-' }}</td>
-            <td>{{ product.category.cat_type|default:'Χωρίς κατηγορία' }}</td>
-            <td class="nowrap">{% include 'inventory/partials/stock_cell.html' %}</td>
-            <td class="nowrap">{{ product.price|default:0|floatformat:"2u" }} €</td>
-            <td class="nowrap">{{ product.stock_value|floatformat:"0u" }} €</td>
+            <td data-label="Περιγραφή">{{ product.desc|default:'-' }}</td>
+            <td data-label="Κατηγορία">{{ product.category.cat_type|default:'Χωρίς κατηγορία' }}</td>
+            <td class="nowrap" data-label="Απόθεμα">{% include 'inventory/partials/stock_cell.html' %}</td>
+            <td class="nowrap" data-label="Τιμή">{{ product.price|default:0|floatformat:"2u" }} €</td>
+            <td class="nowrap" data-label="Αξία">{{ product.stock_value|floatformat:"0u" }} €</td>
           </tr>
           {% empty %}
           <tr class="empty-row"><td colspan="7">Κανένα προϊόν δεν ταιριάζει με το φίλτρο.</td></tr>
