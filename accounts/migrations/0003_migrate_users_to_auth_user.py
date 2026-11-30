@@ -3,6 +3,46 @@ from django.conf import settings
 from django.db import migrations, models
 
 
+def ensure_auth_user_tables(apps, schema_editor):
+    """Create auth_user (+ M2M throughs) if missing.
+
+    Databases provisioned with `migrate --fake-initial` while a custom user
+    model was swapped in never got the real auth_user tables, even though the
+    auth migrations are recorded as applied. On fresh databases auth.0001
+    already created them, so this is a no-op there.
+    """
+    if "auth_user" in schema_editor.connection.introspection.table_names():
+        return
+    User = apps.get_model("auth", "User")
+    schema_editor.create_model(User)
+
+
+def repoint_legacy_user_fks(apps, schema_editor):
+    """Repoint any leftover FKs from the legacy `users` table to `auth_user`.
+
+    Tables created during the fake-initial era (socialaccount, admin_log,
+    account_emailaddress, password_reset_otps, ...) have user_id constraints
+    referencing `users`. The swappable `to=` in their migrations already
+    resolves to auth.User in Django state, so no migration ever fixes the
+    physical constraint — repoint them here. Rows were copied preserving ids,
+    so all existing values are valid.
+    """
+    if schema_editor.connection.vendor != "mysql":
+        return
+    cursor = schema_editor.connection.cursor()
+    cursor.execute(
+        "SELECT table_name, column_name, constraint_name "
+        "FROM information_schema.key_column_usage "
+        "WHERE constraint_schema = DATABASE() AND referenced_table_name = 'users'"
+    )
+    for table, column, constraint in cursor.fetchall():
+        schema_editor.execute(f"ALTER TABLE `{table}` DROP FOREIGN KEY `{constraint}`")
+        schema_editor.execute(
+            f"ALTER TABLE `{table}` ADD CONSTRAINT `{constraint}` "
+            f"FOREIGN KEY (`{column}`) REFERENCES `auth_user` (`id`)"
+        )
+
+
 def copy_users_to_auth_user(apps, schema_editor):
     """Copy rows from the legacy Flask `users`/`roles` tables into `auth_user`.
 
@@ -40,7 +80,9 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.RunPython(ensure_auth_user_tables, migrations.RunPython.noop),
         migrations.RunPython(copy_users_to_auth_user, migrations.RunPython.noop),
+        migrations.RunPython(repoint_legacy_user_fks, migrations.RunPython.noop),
         migrations.AlterField(
             model_name="passwordresetotp",
             name="user",
