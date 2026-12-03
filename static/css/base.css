@@ -1,3 +1,200 @@
+/* ===== Design tokens (teal/navy brand) ===== */
+:root {
+  color-scheme: dark;
+  --brand-teal: #0b3d3a;
+  --brand-navy: #0f3a52;
+  --brand-grad: linear-gradient(135deg, #0b3d3a, #0f3a52);
+  --accent: #14b8a6;
+  --accent-strong: #0f766e;
+  --accent-rgb: 20, 184, 166;
+  --accent-2: #67e8f9;
+  --bg-page: #0d1519;
+  --surface: rgba(20, 36, 42, 0.95);
+  --surface-2: rgba(32, 56, 64, 0.95);
+  --surface-3: #16262e;
+  --surface-input: #14222a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e6efef;
+  --text-muted: #8fa6ad;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text);
+}
+
+/* ===== Brand-accented Bootstrap components ===== */
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-strong);
+  --bs-btn-hover-border-color: var(--accent-strong);
+  --bs-btn-active-bg: var(--accent-strong);
+  --bs-btn-active-border-color: var(--accent-strong);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-strong);
+  --bs-btn-active-border-color: var(--accent-strong);
+  --bs-btn-disabled-color: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+a { color: var(--accent-2); }
+a:hover { color: #a5f3fc; }
+
+.form-control,
+.form-select,
+select.form-select {
+  background-color: var(--surface-input);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface-3);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(var(--accent-rgb), 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+}
+
+.form-select option {
+  background-color: var(--surface-3);
+  color: var(--text);
+}
+
+.form-label {
+  color: var(--text);
+}
+
+.form-check-input {
+  accent-color: var(--accent);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Tables: Bootstrap paints every cell with --bs-body-bg (white) unless
+   overridden — set dark defaults so bare .table markup stays consistent */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: rgba(255, 255, 255, 0.12);
+  --bs-table-hover-color: #fff;
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+  --bs-border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Shared form card — semantic class, no Bootstrap utilities needed */
+form.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+  padding: 2.5rem;
+  max-width: 600px;
+  margin: 2rem auto;
+  color: var(--text);
+}
+
+.form-title {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group .form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.form-group .form-control,
+.form-group .form-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group .form-control:focus,
+.form-group .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.25);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  form.form-card {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Pagination on dark surfaces */
+.pagination .page-link {
+  color: var(--accent-2);
+  background-color: var(--surface-3);
+  border-color: var(--border);
+}
+.pagination .page-link:hover {
+  color: #fff;
+  background-color: var(--surface-2);
+}
+.page-item.active .page-link {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.page-item.disabled .page-link {
+  background-color: var(--surface-3);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
 /* ===== Flexbox Layout Container ===== */
 .app-container {
   display: flex;

@@ -1,12 +1,14 @@
 /* ===== Table Container ===== */
 .products-table-wrapper {
-  position: relative; /* ensures z-index works */
-  z-index: 10; /* above default background, but below modals if needed */
-  margin-top: 1.5rem; /* leave space from header/menu */
-  overflow-x: auto; /* horizontal scroll on small screens */
-  background-color: #fff; /* table card background */
+  position: relative;
+  z-index: 10;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  background-color: var(--surface);
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
 }
 
 /* ===== Products Table ===== */
@@ -19,36 +21,36 @@
 }
 
 .products-table thead {
-  background-color: var(--color-header-bg);
+  background-color: var(--surface-2);
   text-align: left;
-  position: sticky; /* make header sticky */
+  position: sticky;
   top: 0;
-  z-index: 5; /* above tbody rows */
+  z-index: 5;
 }
 
 .products-table th,
 .products-table td {
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .products-table th {
   font-weight: 600;
-  color: #374151;
+  color: var(--text-muted);
   text-transform: uppercase;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
 }
 
 .products-table tbody tr:hover {
-  background-color: var(--color-hover);
+  background-color: rgba(255, 255, 255, 0.04);
   transition: background-color 0.2s ease-in-out;
 }
 
 .products-table a {
-  color: var(--color-primary);
+  color: var(--accent-2);
   text-decoration: none;
   font-weight: 500;
 }
@@ -61,7 +63,15 @@
   width: 18px;
   height: 18px;
   cursor: pointer;
-  accent-color: var(--color-primary);
+  accent-color: var(--accent);
+}
+
+/* Sticky header so it stays on top while scrolling */
+.products-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--surface-2);
+  z-index: 11;
 }
 
 /* Round the corners of the first and last cells in header */
@@ -80,7 +90,7 @@
 
   .products-table {
     display: block;
-    min-width: 600px; /* ensures horizontal scroll if table is wide */
+    min-width: 600px;
   }
 
   .products-table th,
@@ -89,35 +99,14 @@
   }
 }
 
-.products-table-wrapper {
-  position: relative;        /* needed for z-index to work */
-  z-index: 10;               /* should be higher than menu background */
-  margin-left: 280px;        /* adjust to match your sidebar width */
-  margin-top: 1.5rem;        /* spacing from top/header */
-  overflow-x: auto;          /* horizontal scroll if needed */
-  background-color: #fff;    /* table card background */
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-  padding: 1rem;
-}
-
-/* Sticky header so it stays on top while scrolling */
-.products-table thead th {
-  position: sticky;
-  top: 0;
-  background-color: #f3f4f6;
-  z-index: 11;              /* higher than tbody rows */
-}
-
-
 #btnProductDelete {
-  display: inline-block;       /* keep it inline-block instead of none */
-  opacity: 0;                  /* hidden by default */
-  pointer-events: none;        /* prevent click when hidden */
+  display: inline-block;
+  opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s ease-in-out;
 }
 
 #btnProductDelete.show {
-  opacity: 1;                  /* show when active */
-  pointer-events: auto;        /* allow click when active */
+  opacity: 1;
+  pointer-events: auto;
 }

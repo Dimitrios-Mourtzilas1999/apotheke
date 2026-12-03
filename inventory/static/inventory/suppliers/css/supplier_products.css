@@ -8,7 +8,7 @@ body {
 }
 
 .main-content {
-  margin-left: 280px;
+  /* margin removed - flex layout handles sidebar offset */
   padding: 2rem;
   transition: margin-left 0.3s ease;
 }
@@ -20,11 +20,11 @@ h3.fw-bold {
 }
 
 h3.fw-bold i {
-  color: #0d6efd;
+  color: #14b8a6;
 }
 
 h3.fw-bold span.text-primary {
-  color: #0d6efd !important;
+  color: #14b8a6 !important;
 }
 
 /* Back button */
@@ -49,7 +49,7 @@ h3.fw-bold span.text-primary {
 
 /* ===== TABLE WRAPPER ===== */
 .table-responsive {
-  background: rgba(40, 44, 55, 0.95);
+  background: rgba(20, 36, 42, 0.95);
   padding: 1.2rem;
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -64,12 +64,12 @@ h3.fw-bold span.text-primary {
 }
 
 .table thead {
-  background: rgba(13, 110, 253, 0.15);
-  border-bottom: 2px solid rgba(13, 110, 253, 0.5);
+  background: rgba(20, 184, 166, 0.15);
+  border-bottom: 2px solid rgba(20, 184, 166, 0.5);
 }
 
 .table thead th {
-  color: #0d6efd;
+  color: #14b8a6;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -78,7 +78,7 @@ h3.fw-bold span.text-primary {
 }
 
 .table tbody tr {
-  background: rgba(50, 55, 65, 0.95);
+  background: rgba(30, 52, 60, 0.95);
   transition: all 0.25s ease;
   border-radius: 10px;
 }
@@ -97,7 +97,7 @@ h3.fw-bold span.text-primary {
 
 /* Product barcode link */
 .table a {
-  color: #0d6efd;
+  color: #14b8a6;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -115,6 +115,7 @@ h3.fw-bold span.text-primary {
   letter-spacing: 0.4px;
 }
 /* ===== RESPONSIVE ===== */
+/* Mobile stacking handled by the shared .products-table card rules in stock.css */
 @media (max-width: 1024px) {
   .main-content {
     margin-left: 0;
@@ -122,44 +123,10 @@ h3.fw-bold span.text-primary {
   }
 
   .table-responsive {
-    padding: 1rem;
-  }
-
-  .table thead {
-    display: none;
-  }
-
-  .table,
-  .table tbody,
-  .table tr,
-  .table td {
-    display: block;
-    width: 100%;
-  }
-
-  .table tr {
-    margin-bottom: 1rem;
-    background: rgba(50, 55, 65, 0.95);
-    border-radius: 12px;
-    padding: 1rem;
-  }
-
-  .table td {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .table td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: #a8adb5;
-  }
-
-  .table td:last-child {
-    border-bottom: none;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
 }
 

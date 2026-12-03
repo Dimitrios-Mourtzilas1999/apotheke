@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
   const selectAllCheckbox = document.getElementById('selectAll');
-  const checkboxes = document.querySelectorAll('.products-table tbody .checkbox');
+  const checkboxes = document.querySelectorAll('.products-grid .checkbox, .products-table tbody .checkbox');
   const deleteBtn = document.getElementById('deleteSelectedBtn'); // reference to delete button
 
   // Array to store selected barcode values

@@ -1,6 +1,6 @@
 /* ===== Page Background ===== */
 body {
-    background: linear-gradient(135deg, #1c1f26, #2a2f3a);
+    background: linear-gradient(135deg, #1c1f26, #12232e);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     min-height: 100vh;
     display: flex;

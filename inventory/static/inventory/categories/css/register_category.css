@@ -1,6 +1,6 @@
 /* ===== Form Container ===== */
 .category-register-form {
-    background: rgba(28, 31, 38, 0.98);
+    background: var(--surface);
     color: #e6e9ef;
     padding: 2.5rem;
     border-radius: 20px;
@@ -12,7 +12,7 @@
 /* ===== Form Heading ===== */
 .form-title {
     font-weight: 700;
-    color: #0d6efd;
+    color: #14b8a6;
     margin-bottom: 2rem;
     text-align: center;
     font-size: 1.25rem;
@@ -37,7 +37,7 @@
     width: 100%;
     padding: 0.85rem 1rem;
     margin-bottom: 0.5rem;
-    border: 2px solid #4a5568;
+    border: 2px solid rgba(255,255,255,0.15);
     border-radius: 12px;
     font-size: 1rem;
     transition: border-color 0.3s, box-shadow 0.3s;
@@ -50,15 +50,15 @@
 }
 
 .form-control:focus {
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
     outline: none;
     background: rgba(255,255,255,0.12);
     color: #ffffff;
 }
 
 .form-control option {
-    background: #1c1f26;
+    background: #101a20;
     color: #ffffff;
 }
 
@@ -72,14 +72,14 @@
 
 /* ===== Buttons ===== */
 .btn-primary {
-    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    background: linear-gradient(135deg, #14b8a6, #0e7490);
     color: #fff;
     border: none;
     padding: 0.75rem 2rem;
     border-radius: 12px;
     font-weight: 600;
     font-size: 1rem;
-    box-shadow: 0 10px 24px rgba(13, 110, 253, 0.35);
+    box-shadow: 0 10px 24px rgba(20, 184, 166, 0.35);
     transition: all 0.3s ease;
     display: flex;
     align-items: center;

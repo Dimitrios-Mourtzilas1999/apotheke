@@ -1,9 +1,9 @@
 /* Variables */
 :root {
-    --card-bg: rgba(40,44,55,0.95);
+    --card-bg: rgba(20,36,42,0.95);
     --card-shadow: rgba(0, 0, 0, 0.3);
     --card-hover-shadow: rgba(0, 0, 0, 0.4);
-    --primary-color: #0d6efd;
+    --primary-color: #14b8a6;
     --secondary-color: #9ca3af;
     --border-radius: 12px;
     --transition-speed: 0.3s;
@@ -12,7 +12,7 @@
 /* Main content area */
 .main-content {
     padding: 2rem;
-    background-color: #1a1d24;
+    background-color: #0d1519;
     min-height: 100vh;
 }
 
@@ -130,7 +130,7 @@
     border-radius: 8px;
     margin: 0 2px;
     transition: all var(--transition-speed) ease;
-    background-color: rgba(40,44,55,0.95);
+    background-color: rgba(20,36,42,0.95);
     border-color: rgba(255,255,255,0.1);
     color: #e6e9ef;
 }

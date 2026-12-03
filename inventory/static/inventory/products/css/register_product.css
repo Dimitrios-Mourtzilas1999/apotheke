@@ -1,6 +1,6 @@
 /* ===== Form Container ===== */
 .product-register-form {
-    background: rgba(28, 31, 38, 0.98); /* dark card style */
+    background: var(--surface); /* dark card style */
     color: #e6e9ef;
     padding: 2.5rem;
     border-radius: 20px;
@@ -12,7 +12,7 @@
 /* ===== Form Heading ===== */
 .form-title {
     font-weight: 700;
-    color: #0d6efd;
+    color: #14b8a6;
     margin-bottom: 2rem;
     text-align: center;
     font-size: 1.5rem;
@@ -32,7 +32,7 @@
     width: 100%;
     padding: 0.85rem 1rem;
     border-radius: 12px;
-    border: 2px solid #4a5568;
+    border: 2px solid rgba(255,255,255,0.15);
     background: rgba(255,255,255,0.08);
     color: #ffffff;
     font-size: 1rem;
@@ -46,20 +46,20 @@
 
 .form-control:focus {
     outline: none;
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
     background: rgba(255,255,255,0.12);
     color: #ffffff;
 }
 
 .form-control option {
-    background: #1c1f26;
+    background: #101a20;
     color: #ffffff;
 }
 
 /* ===== Submit Button ===== */
 .btn-primary {
-    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    background: linear-gradient(135deg, #14b8a6, #0e7490);
     color: #fff;
     font-weight: 700;
     border-radius: 14px;
@@ -69,12 +69,12 @@
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(13, 110, 253, 0.45);
+    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.45);
 }
 
 .btn-primary:active {
     transform: translateY(0);
-    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.35);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35);
 }
 
 /* ===== Row Styling ===== */

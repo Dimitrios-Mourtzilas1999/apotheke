@@ -1,21 +1,9 @@
 /* ===== Supplier edit form ===== */
+/* Layout and controls come from the shared design tokens + form-card in base.css. */
 
-/* ===== Responsive ===== */
 @media (max-width: 768px) {
     .main-content {
         padding: 1rem;
         padding-top: 4rem; /* space for hamburger button */
-    }
-
-    form.container {
-        padding: 1.5rem 1rem !important;
-        margin-top: 1rem !important;
-    }
-
-    form .text-center .btn {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 0.5rem;
     }
 }

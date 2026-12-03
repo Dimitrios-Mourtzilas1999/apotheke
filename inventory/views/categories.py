@@ -47,6 +47,7 @@ def group_detail_context(request, products):
         "total": totals["products"],
         "status_chips": status_chips(request, totals, status),
         "status": status,
+        "is_filtered": bool(status),
     }
 
 

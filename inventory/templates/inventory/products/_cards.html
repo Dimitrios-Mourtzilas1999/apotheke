@@ -3,6 +3,9 @@
   {% for product in products %}
   <div class="col-12 col-sm-6 col-md-4 col-lg-3">
     <div class="card h-100 shadow-sm product-card">
+      {% if selectable %}
+      <input type="checkbox" name="barcodes" value="{{ product.barcode }}" class="checkbox card-select">
+      {% endif %}
       {% if product.image_url %}
         <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.desc }}">
       {% else %}
@@ -19,20 +22,27 @@
             <i class="fa-solid fa-copy"></i>
           </button>
         </p>
+        {% if not hide_category %}
         <p class="card-text mb-1">
           <strong>Κατηγορία:</strong>
           {{ product.category.cat_type|default:'Χωρίς Κατηγορία' }}
         </p>
+        {% endif %}
+        {% if not hide_supplier %}
         <p class="card-text mb-1">
           <strong>Προμηθευτής:</strong>
           {{ product.supplier.name|default:'Χωρίς προμηθευτή' }}
         </p>
+        {% endif %}
         <div class="mb-2">
           <span class="badge stock-badge stock-{{ product.stock_status }}">{{ product.stock_status_label }}</span>
           <span class="stock-number{% if product.stock is None %} is-empty{% endif %}">{% if product.stock is None %}—{% else %}{{ product.stock }} τεμ.{% endif %}</span>
         </div>
-        <p class="card-text mb-2">
+        <p class="card-text mb-1">
           <strong>Τιμή:</strong> {{ product.price|default:0|floatformat:"2u" }} €
+        </p>
+        <p class="card-text mb-2">
+          <strong>Αξία:</strong> {{ product.stock_value|floatformat:"0u" }} €
         </p>
         <div class="qr-preview mb-2">
           <img src="/media/qrcodes/{{ product.barcode }}.png" class="qr-thumb" alt="QR Code" onerror="this.style.display='none'">
@@ -41,7 +51,7 @@
           <a href="{% url 'product_edit' product.barcode %}" class="btn btn-sm btn-outline-primary">
             <i class="fa-solid fa-pen"></i> Επεξεργασία
           </a>
-          {% if product.category_id %}
+          {% if product.category_id and not hide_category %}
           <a href="{% url 'category_info' product.category_id %}" class="btn btn-sm btn-outline-secondary">
             <i class="fa-solid fa-eye"></i> Κατηγορία
           </a>
